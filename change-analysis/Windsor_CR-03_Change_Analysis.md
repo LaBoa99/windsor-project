@@ -3,7 +3,7 @@ title: Change Analysis CR-03
 subtitle: "Anti-money-laundering reporting — how a law already in force reaches the booking flow before the MVP"
 running_title: Change Analysis CR-03 — Windsor
 author: General México Software Co.
-date: 2026-11-06
+date: 2026-11-26
 lang: en
 ---
 
@@ -60,10 +60,13 @@ Table: Position of the change against the budget {#tbl-budget}
 
 | Concept | Amount | Share of budget |
 |---|---|---|
-| Total committed in baseline v1, first year | $587,468 MXN | 49.0% |
+| Project cost: the budget without 16% IVA and 25% profit | $827,586 MXN | 68.97% |
+| Committed in baseline v1: team fees and third-party services | $471,968 MXN | 39.33% |
+| **Operation reserve before this change** | **$355,618 MXN** | **29.63%** |
 | Added by this change | $63,948 MXN | 5.33% |
-| **Total committed, first year** | **$651,416 MXN** | **54.3%** |
-| **Remaining against the $1,200,000 MXN budget** | **$548,584 MXN** | **45.7%** |
+| **Operation reserve after this change** | **$291,670 MXN** | **24.31%** |
+
+The $1,200,000 MXN budget is the price of the project with 16% IVA included. It covers a 25% profit over the project cost and the whole operation of the project. Costs are shown before IVA, like the prices of the baseline. What is left of the project cost after the committed costs is the operation reserve, from which changes are paid.
 
 ## Sensitivity
 
@@ -122,14 +125,14 @@ The risk metrics matrix (CI-DOC-05) is applied as in CR-01. The assumptions of C
 - 5,200 person-hours planned;
 - 0 hours completed.
 
-The budget is the $612,532 MXN left by baseline v1.
+The budget is the $355,618 MXN operation reserve left by baseline v1.
 
 Table: Risk measurement of CR-03 {#tbl-risk-cr03}
 
 | Metric | Measurement | Result | Level | Source |
 |---|---|---|---|---|
 | Effort | 4 person-weeks × 40 h = 160 h ÷ 5,200 h | 3.08% | **Low** | This document, *One-Time Effort* |
-| Budget | ($63,948 MXN in cash + $17,552 MXN of internal effort) ÷ $612,532 MXN remaining | 13.31% | **Medium** | This document, @tbl-recurring and @tbl-budget |
+| Budget | $63,948 MXN in cash ÷ $355,618 MXN of operation reserve. The $17,552 MXN of team time is already in the committed salaries and is measured by Effort | 17.98% | **Medium** | This document, @tbl-recurring and @tbl-budget |
 | Time | 0 sprints added ÷ 13 sprints. RF-PROV-004 moves inside the plan, and the MVP holds | 0% | **No risk** | This document, @fig-schedule |
 | Expertise | The least common skill is cryptographic signing (e.firma) and mutual TLS with an external authority. No member lists it. The Senior Developer has related experience from the SSL of the v1 proxy | Partial coverage only | **Very high** | Baseline v1, *Project Team and Roles* |
 | Resource allocation | Several vendors sell the module. Contracting it and registering the company with the authority take time, which fits if it starts in Sprint 3 | Delivery time fits the schedule | **Medium** | This document, @tbl-alternatives |
@@ -225,7 +228,7 @@ Keeping the records on the LAN saves $3,948 MXN per year. The file would then de
 
 # Configuration Items
 
-The change creates the items in @tbl-ci-new and modifies the items in @tbl-ci-changed. The location, date, and SHA-256 hash of each item are in the Configuration Item Register (CI-DOC-11). New items enter in state Draft and are written in the register when the CCB approves the change (SCMP, *Adding New Configuration Items*).
+The change creates the items in @tbl-ci-new and modifies the items in @tbl-ci-changed. The location, version, and date of each item are in the Configuration Item Register (CI-DOC-11). New items enter in state Draft and are written in the register when the CCB approves the change (SCMP, *Adding New Configuration Items*).
 
 Table: Configuration items created by CR-03 {#tbl-ci-new}
 
@@ -263,10 +266,10 @@ Table: Change request form of CR-03 {#tbl-f01}
 | Request | Original request and reason | "The Mexican government issued a new chapter of its anti-laundering law that requires that each client who rents a hall should provide his/her personal data to the landlord for a background check by the authorities. Complying with the requirement means acquiring a software module with sophisticated cryptographic algorithms and connecting it to the authorities' server. The authorities also request additional information about the event, such as the number of attendees and the nature of the event." |
 | Analysis | Affected CIs | New: @tbl-ci-new. Modified: @tbl-ci-changed |
 | Analysis | Risk per metric and overall | Effort Low, Budget Medium, Time No risk, Expertise Very high, Resource allocation Medium, Legal No risk; overall **Very high** |
-| Decision | Approved, rejected, or deferred | Pending CCB. Rejecting it is not a real option: the law is in force |
+| Decision | Approved, rejected, or deferred | Recorded in Configuration Control CR-01 to CR-05 (CI-DOC-15) |
 | Implementation | Branch, PRs, D-nn | `cr-03/aml-reporting`; proposed D-21 to D-24 |
 | Verification | Date, verifier, result | Pending |
 | Release | New versions | Baseline v2; release 1.0.0 (MVP) |
 | Closure | Date and archive | Pending |
 
-State: **Analyzed**. Implemented first; CR-02 and CR-04 reuse its Object Storage.
+State: **Analyzed**. Implemented first; CR-02 and CR-04 reuse its Object Storage. The CCB decision is recorded in Configuration Control CR-01 to CR-05 (CI-DOC-15).

@@ -3,7 +3,7 @@ title: Implementing Change and Configuration Status Accounting
 subtitle: "Software Configuration Management Plan (SCMP) sections for the “Windsor” Integrated Management System"
 running_title: SCMP — Implementing Change and Status Accounting — Windsor
 author: General México Software Co.
-date: 2026-11-06
+date: 2026-11-26
 lang: en
 ---
 
@@ -58,7 +58,7 @@ Table: Version identifiers {#tbl-versions}
 | Change request | CR-nn, numbered in order of submission | CR-01 |
 | Baseline decision | D-nn, numbered across all versions | D-13 |
 | Baseline | v{n}, numbered from v0, with a Git tag BL-v{n} | v1 |
-| Configuration item | CI-<type>-nn plus its version and SHA-256 hash; types: DOC, REQ, IMG, CODE, DB, CFG | CI-DOC-03 v1 |
+| Configuration item | CI-<type>-nn plus its version; types: DOC, REQ, IMG, CODE, DB, CFG | CI-DOC-03 v1 |
 | Software release | MAJOR.MINOR.PATCH, with a Git tag. The MVP (week 14) is 1.0.0 and the final release (week 26) is 2.0.0 | 1.0.0 |
 | Deviation | DEV-nn: an accepted difference between a CI and its baseline | DEV-01 |
 
@@ -87,7 +87,7 @@ Table: Version identifiers {#tbl-versions}
 ## Adding New Configuration Items
 
 - A new CI enters the configuration only through an approved CR, which names it. For example, CR-01 added the deployment and booking-flow diagrams.
-- The Configuration Manager gives it a CI-<type>-nn identifier and writes it in the CI register (@tbl-ci-register) with its owner, location, version, and SHA-256 hash.
+- The Configuration Manager gives it a CI-<type>-nn identifier and writes it in the CI register (@tbl-ci-register) with its owner, location, version, and date.
 - From then on, any change to it needs a CR.
 
 ## Delivering a New Baseline
@@ -95,7 +95,7 @@ Table: Version identifiers {#tbl-versions}
 1. Check that every CR included in the baseline is in the Verified state.
 2. Check that the Change History has a D-nn row for every decision and that the requirements CSV matches the SRS.
 3. Publish the baseline document with its new version number, v{n+1}.
-4. Compute the SHA-256 hash of every CI and update the CI register.
+4. Update the version and date of every CI in the CI register.
 5. Review the baseline against the Baseline Review Guidelines.
 6. Get the CCB sign-off (chair and at least one member) and write it in the baseline.
 7. Create the Git tag BL-v{n+1}, move the included CRs to Released, and send the Baseline Content Report (@tbl-reports).
@@ -183,8 +183,8 @@ Table: Elements tracked for baselines and changes {#tbl-tracked}
 
 | Element | Data recorded | Where it is recorded |
 |---|---|---|
-| Baselines | Version, date, CIs included with their versions and hashes, CRs included, sign-off | CI register; Change History; Git tag |
-| Configuration items | ID, name, type, version, owner, location, SHA-256 hash, state (Draft, Under review, Baselined, Superseded) | CI register |
+| Baselines | Version, date, CIs included with their versions, CRs included, sign-off | CI register; Change History; Git tag |
+| Configuration items | ID, name, type, version, owner, location, state (Draft, Under review, Baselined, Superseded) | CI register |
 | Change requests | ID, title, state and date of each state change, risk level, affected CIs, CCB decision, decisions D-nn, pull requests | CR register; CR form |
 | Approvals | Who approved what and when (CRs, releases, baselines) | CR register; baseline sign-off |
 | Deviations | ID, CI, how it differs from the baseline, reason, whether it was accepted, and the CR that will resolve it | CR register, as DEV-nn rows |
@@ -201,7 +201,7 @@ Table: Status accounting reports {#tbl-reports}
 | Report | Content | Frequency | Prepared by | Received by |
 |---|---|---|---|---|
 | CR Status Report | Every open CR with its state, days in that state, risk level, and owner | Every sprint (2 weeks), before the Sprint Review | Configuration Manager | CCB; team |
-| Baseline Content Report | CIs of the baseline with their versions and hashes, and the CRs it includes | At each new baseline | Configuration Manager | CCB; client |
+| Baseline Content Report | CIs of the baseline with their versions, and the CRs it includes | At each new baseline | Configuration Manager | CCB; client |
 | Change History | One row per decision D-nn | On every decision, inside the baseline document | Configuration Manager | Everyone who reads the baseline |
 | Release Report | Release note (@tbl-release-note) | At each release | Senior Developer | CCB; client |
 | Project Monitoring Report | Effort and cost of changes against estimates; CRs per person; tests and defects; bottlenecks | Every sprint, with the CR Status Report | Configuration Manager | CCB |
@@ -247,7 +247,7 @@ Table: Events that update the records {#tbl-events}
 | The CCB decides | State, decision date, and signatures | Configuration Manager |
 | A pull request is merged | State In implementation, and the pull request | Implementer |
 | A change is verified | State Verified, verifier, and date | Verifier |
-| A release or baseline is published | State Released, new CI versions and hashes, Git tag | Senior Developer; Configuration Manager |
+| A release or baseline is published | State Released, new CI versions, Git tag | Senior Developer; Configuration Manager |
 | A CR is closed | State Closed; the CR goes to the change request archive | Configuration Manager |
 
 ### Register Formats
@@ -278,7 +278,6 @@ Table: CI register columns (F-04) {#tbl-ci-register}
 | Location | Place in the project repository, or the supplier for a contracted service |
 | Version | Current version |
 | Date | Date of the current version |
-| SHA-256 | Hash of the current version |
 | Owner | Person responsible for the item |
 | State | Draft, Under review, Baselined, Superseded |
 

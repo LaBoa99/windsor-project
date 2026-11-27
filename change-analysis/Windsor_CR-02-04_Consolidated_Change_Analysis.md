@@ -3,7 +3,7 @@ title: Consolidated Change Analysis CR-02 to CR-04
 subtitle: "Anti-money-laundering reporting, venues across the country, and a virtual tour — the combined effect of three change requests on baseline v1"
 running_title: Consolidated Change Analysis CR-02 to CR-04 — Windsor
 author: General México Software Co.
-date: 2026-11-13
+date: 2026-11-26
 lang: en
 ---
 
@@ -61,18 +61,21 @@ Table: Position of the three changes against the budget {#tbl-budget}
 
 | Concept | Amount | Share of budget |
 |---|---|---|
-| Total committed in baseline v1, first year | $587,468 MXN | 49.0% |
+| Project cost: the budget without 16% IVA and 25% profit | $827,586 MXN | 68.97% |
+| Committed in baseline v1: team fees and third-party services | $471,968 MXN | 39.33% |
+| **Operation reserve before the changes** | **$355,618 MXN** | **29.63%** |
 | Added by CR-03 | $63,948 MXN | 5.33% |
 | Added by CR-02 | $11,408 MXN | 0.95% |
 | Added by CR-04 | $11,644 MXN | 0.97% |
-| **Total committed, first year** | **$674,468 MXN** | **56.2%** |
-| **Remaining against the $1,200,000 MXN budget** | **$525,532 MXN** | **43.8%** |
+| **Operation reserve after the changes** | **$268,618 MXN** | **22.38%** |
 
-The three changes together take 7.25% of the budget. CR-03 alone is three quarters of that, because of the module license.
+The $1,200,000 MXN budget is the price of the project with 16% IVA included. It covers a 25% profit over the project cost and the whole operation of the project. Costs are shown before IVA, like the prices of the baseline. What is left of the project cost after the committed costs is the operation reserve, from which changes are paid.
+
+The three changes together take 7.25% of the budget and 24.46% of the operation reserve. CR-03 alone is three quarters of that, because of the module license.
 
 ## Sensitivity
 
-With 16% IVA and the peso at $20 MXN per USD, the worst case of each analysis adds up to $103,868 MXN in the first year: 8.66% of the budget. The project keeps $508,664 MXN unspent even then. IVA is the main sensitivity, because the largest item, the AML module, is priced in pesos.
+With 16% IVA and the peso at $20 MXN per USD, the worst case of each analysis adds up to $103,868 MXN in the first year: 8.66% of the budget. The operation reserve keeps $251,750 MXN even then. IVA is the main sensitivity, because the largest item, the AML module, is priced in pesos.
 
 # Effort per Person
 
@@ -160,14 +163,14 @@ The risk metrics matrix (CI-DOC-05) is applied to the three changes as one, with
 - 5,200 person-hours planned;
 - 0 hours completed.
 
-The budget is the $612,532 MXN left by baseline v1.
+The budget is the $355,618 MXN operation reserve left by baseline v1.
 
 Table: Risk measurement of the three changes {#tbl-risk}
 
 | Metric | CR-03 | CR-02 | CR-04 | Combined measurement | Combined level |
 |---|---|---|---|---|---|
 | Effort | Low | Medium | Low | 15 person-weeks × 40 h = 600 h ÷ 5,200 h = 11.54% | **Medium** |
-| Budget | Medium | Low | Low | ($87,000 MXN in cash + $67,437 MXN of internal effort) ÷ $612,532 MXN = 25.21% | **High** |
+| Budget | Medium | Low | Low | $87,000 MXN in cash ÷ $355,618 MXN = 24.46%. The $67,437 MXN of team time is already in the committed salaries and is measured by Effort | **High** |
 | Time | No risk | No risk | No risk | 0 sprints added; both milestones hold | **No risk** |
 | Expertise | Very high | Very high | High | Signing, mutual TLS, data sync, and VPN routing: no member lists them; the Senior Developer has related experience | **Very high** |
 | Resource allocation | Medium | Medium | Medium | Module, VPS, camera, and client hardware: all with delivery times that fit the schedule | **Medium** |
@@ -175,7 +178,7 @@ Table: Risk measurement of the three changes {#tbl-risk}
 
 Overall risk: **Very high**, driven by Expertise, as in each change alone.
 
-Budget is the metric that grows when the changes are added up. Each change alone is Low or Medium, but together they take a quarter of the remaining budget and reach **High**. The cash is small; most of it is the AML license and the value of the team's time.
+Effort and Budget are the metrics that grow when the changes are added up. Each change alone is Low or Medium in both; together they take 11.54% of the person-hours (Medium) and 24.46% of the operation reserve, which reaches **High**. Most of the cash is the AML license.
 
 The mitigations of each analysis lower the overall risk:
 
@@ -238,7 +241,7 @@ Table: Configuration items touched by more than one change {#tbl-shared-ci}
 | CI-CFG-01 | Nginx proxy configuration | Modifies (1.0.0) | Modifies (2.0.0) | — |
 | CI-CFG-07 | Object Storage bucket and retention rules | Creates | Modifies | Modifies |
 
-The location, version, and hash of every item are in the Configuration Item Register.
+The location, version, and date of every item are in the Configuration Item Register.
 
 # Recommendation to the CCB
 

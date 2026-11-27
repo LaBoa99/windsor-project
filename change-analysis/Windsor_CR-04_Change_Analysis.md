@@ -3,7 +3,7 @@ title: Change Analysis CR-04
 subtitle: "New screen design and a virtual tour of each hall — how the change reuses the cloud of CR-02 and the storage of CR-03"
 running_title: Change Analysis CR-04 — Windsor
 author: General México Software Co.
-date: 2026-11-06
+date: 2026-11-26
 lang: en
 ---
 
@@ -69,11 +69,14 @@ Table: Position of the change against the budget {#tbl-budget}
 
 | Concept | Amount | Share of budget |
 |---|---|---|
-| Total committed in baseline v1, first year | $587,468 MXN | 49.0% |
+| Project cost: the budget without 16% IVA and 25% profit | $827,586 MXN | 68.97% |
+| Committed in baseline v1: team fees and third-party services | $471,968 MXN | 39.33% |
 | Committed by CR-03 and CR-02 | $75,356 MXN | 6.28% |
+| **Operation reserve before this change** | **$280,262 MXN** | **23.36%** |
 | Added by this change | $11,644 MXN | 0.97% |
-| **Total committed, first year** | **$674,468 MXN** | **56.2%** |
-| **Remaining against the $1,200,000 MXN budget** | **$525,532 MXN** | **43.8%** |
+| **Operation reserve after this change** | **$268,618 MXN** | **22.38%** |
+
+The $1,200,000 MXN budget is the price of the project with 16% IVA included. It covers a 25% profit over the project cost and the whole operation of the project. Costs are shown before IVA, like the prices of the baseline. What is left of the project cost after the committed costs is the operation reserve, from which changes are paid.
 
 ## Sensitivity
 
@@ -131,14 +134,14 @@ The risk metrics matrix (CI-DOC-05) is applied as in CR-01. The assumptions of C
 - 5,200 person-hours planned;
 - 0 hours completed.
 
-The budget is the $537,176 MXN that CR-03 and CR-02 leave.
+The budget is the $280,262 MXN operation reserve that CR-03 and CR-02 leave.
 
 Table: Risk measurement of CR-04 {#tbl-risk-cr04}
 
 | Metric | Measurement | Result | Level | Source |
 |---|---|---|---|---|
 | Effort | 3 person-weeks × 40 h = 120 h ÷ 5,200 h | 2.31% | **Low** | This document, *One-Time Effort* |
-| Budget | ($11,644 MXN in cash + $12,471 MXN of internal effort) ÷ $537,176 MXN remaining | 4.49% | **Low** | This document, @tbl-recurring and @tbl-budget |
+| Budget | $11,644 MXN in cash ÷ $280,262 MXN of operation reserve. The $12,471 MXN of team time is already in the committed salaries and is measured by Effort | 4.15% | **Low** | This document, @tbl-recurring and @tbl-budget |
 | Time | 0 sprints added ÷ 13 sprints; both milestones hold | 0% | **No risk** | This document, @fig-schedule |
 | Expertise | The least common skill is UI/UX design, which only the Project Manager has. The viewer is a library for Angular, which all three developers know | 1 member | **High** | Baseline v1, *Project Team and Roles* |
 | Resource allocation | The camera is bought online with a delivery time that fits Sprints 9–10 | Delivery time fits the schedule | **Medium** | This document, @tbl-recurring |
@@ -218,7 +221,7 @@ Google Street View is free, but the images become public on Google Maps under Go
 
 # Configuration Items
 
-The change creates the items in @tbl-ci-new and modifies the items in @tbl-ci-changed. The location, date, and SHA-256 hash of each item are in the Configuration Item Register (CI-DOC-11). New items enter in state Draft and are written in the register when the CCB approves the change (SCMP, *Adding New Configuration Items*).
+The change creates the items in @tbl-ci-new and modifies the items in @tbl-ci-changed. The location, version, and date of each item are in the Configuration Item Register (CI-DOC-11). New items enter in state Draft and are written in the register when the CCB approves the change (SCMP, *Adding New Configuration Items*).
 
 Table: Configuration items created by CR-04 {#tbl-ci-new}
 
@@ -253,10 +256,29 @@ Table: Change request form of CR-04 {#tbl-f01}
 | Request | Original request and reason | "The client requests changes to the design of the screens; it implies the use of Virtual reality to appreciate the environment of a hall." |
 | Analysis | Affected CIs | New: @tbl-ci-new. Modified: @tbl-ci-changed |
 | Analysis | Risk per metric and overall | Effort Low, Budget Low, Time No risk, Expertise High, Resource allocation Medium, Legal No risk; overall **High** |
-| Decision | Approved, rejected, or deferred | Pending CCB |
+| Decision | Approved, rejected, or deferred | Recorded in Configuration Control CR-01 to CR-05 (CI-DOC-15) |
 | Implementation | Branch, PRs, D-nn | `cr-04/redesign-virtual-tour`; proposed D-25 to D-27 |
 | Verification | Date, verifier, result | Pending |
 | Release | New versions | Baseline v2; release 2.0.0 |
 | Closure | Date and archive | Pending |
 
-State: **Analyzed**. Depends on CR-02 (Client Service, Hall Administration) and CR-03 (Object Storage).
+State: **Analyzed**. Depends on CR-02 (Client Service, Hall Administration) and CR-03 (Object Storage). The CCB decision is recorded in Configuration Control CR-01 to CR-05 (CI-DOC-15).
+
+# Reanalysis Without CR-02
+
+The CCB approved CR-04 on the condition that it is analyzed again without CR-02, which was rejected (Configuration Control CR-01 to CR-05, CI-DOC-15). The sections above stay as the record of the first analysis. This section replaces them where they differ.
+
+Table: What changes when CR-02 is not implemented {#tbl-reanalysis}
+
+| Topic | First analysis (with CR-02) | Reanalysis (without CR-02) |
+|---|---|---|
+| Tour flow | Map, city, center, hall, then the Virtual tour button | Hall catalog, hall view, then the Virtual tour button |
+| Where it runs | Client Service and Hall Administration (CI-CODE-02 and CI-CODE-03) | The Windsor monolith (CI-CODE-01) |
+| Redesign | Public screens, including the map screens of CR-02 | The public screens that exist: catalog, hall view, booking view, and the screens of CR-03 |
+| Schedule | Sprints 7–10, shared with CR-02 | Design system in Sprints 7–8; capture and viewer in Sprints 9–10. Milestones unchanged |
+| Budget | $11,644 MXN ÷ $280,262 MXN left after CR-03 and CR-02 = 4.15%: Low | $11,644 MXN ÷ $291,670 MXN left after CR-03 = 3.99%: **Low** |
+| Overall risk | High, driven by Expertise | **High**, driven by Expertise. Effort, Time, Resource allocation, and Legal compliance do not change |
+| Decisions | D-25 to D-27, including a capture policy for new venues | D-25 to D-27 as recorded in baseline v2, without the capture policy for new venues |
+| Risks | Design rework if the redesign arrives after the screens of CR-02 | Removed: the screens of CR-02 will not exist |
+
+The change stays affordable and keeps its schedule. Without CR-02 it is smaller: it adds one button and one screen to the monolith, and the redesign covers fewer screens.

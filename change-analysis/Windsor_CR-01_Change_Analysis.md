@@ -3,7 +3,7 @@ title: Change Analysis CR-01
 subtitle: "Online hall booking for Clients — how the change reshaped the Windsor baseline from v0 to v1"
 running_title: Change Analysis CR-01 — Windsor
 author: General México Software Co.
-date: 2026-10-09
+date: 2026-11-26
 lang: en
 ---
 
@@ -43,12 +43,18 @@ Table: Position of the change against the budget {#tbl-budget}
 
 | Concept | Amount | Share of budget |
 |---|---|---|
-| Total project team cost with 25% profit (unchanged from v0) | $577,500 MXN | 48.1% |
+| Budget, IVA included | $1,200,000 MXN | 100% |
+| IVA (16%) | $165,517 MXN | 13.79% |
+| Profit (25% of the project cost) | $206,897 MXN | 17.24% |
+| **Project cost** | **$827,586 MXN** | **68.97%** |
+| Team fees, 6 months (unchanged from v0) | $462,000 MXN | 38.50% |
 | Third-party costs in v0 (Facturama) | $1,650 MXN | 0.14% |
-| Third-party costs added by this change (Vultr and domain) | $3,941 MXN | 0.33% |
 | SendGrid, budgeted in the same revision (D-08) | $4,377 MXN | 0.36% |
-| **Total committed, first year** | **$587,468 MXN** | **49.0%** |
-| **Remaining against the $1,200,000 MXN budget** | **$612,532 MXN** | **51.0%** |
+| **Operation reserve before this change** | **$359,559 MXN** | **29.96%** |
+| Third-party costs added by this change (Vultr and domain) | $3,941 MXN | 0.33% |
+| **Operation reserve after this change** | **$355,618 MXN** | **29.63%** |
+
+The $1,200,000 MXN budget is the price of the project with 16% IVA included. It covers a 25% profit over the project cost and the whole operation of the project. Costs are shown before IVA, like the prices of the baseline. What is left of the project cost after the committed costs is the operation reserve, from which changes are paid.
 
 ## Sensitivity
 
@@ -116,7 +122,7 @@ Table: Impact of the change by dimension {#tbl-impact}
 
 # Risk Measurement
 
-The impact rating above measures how much the change reshapes the baseline. The risk measurement measures how likely the team is to fail to deliver the change with the effort, money, time, skills, and resources it has. It uses the team's risk metrics matrix (CI-DOC-05), reproduced in @tbl-risk-metrics. Remaining budget is the budget left after committed costs and profit; capable members are those able to do the work that needs the least common skill of the change. Each percentage range excludes its lower bound and includes its upper bound, and the overall risk of a change is the highest level among its metrics.
+The impact rating above measures how much the change reshapes the baseline. The risk measurement measures how likely the team is to fail to deliver the change with the effort, money, time, skills, and resources it has. It uses the team's risk metrics matrix (CI-DOC-05), reproduced in @tbl-risk-metrics. Remaining budget is the operation reserve before the change: the budget without IVA, profit, and committed costs; only the cash of the change is counted against it, because the team's salaries are already committed and Effort measures its time; capable members are those able to do the work that needs the least common skill of the change. Each percentage range excludes its lower bound and includes its upper bound, and the overall risk of a change is the highest level among its metrics.
 
 Table: Risk metrics and thresholds {#tbl-risk-metrics}
 
@@ -136,7 +142,7 @@ Table: Risk measurement of CR-01 {#tbl-risk-cr01}
 | Metric | Measurement | Result | Level | Source |
 |---|---|---|---|---|
 | Effort | (40 h for the proxy and tunnel + 40 h for the booking view) ÷ (5 members × 26 weeks × 40 h = 5,200 h − 0 h completed) | 1.5% | **Low** | Baseline v1, *Project Team and Roles* (team table) and *Agile Approach and Schedule* (13 sprints of 2 weeks); this document, @tbl-alternatives (1 person-week) |
-| Budget | ($3,941 MXN in cash + $5,312 MXN of internal effort) ÷ $612,532 MXN remaining | 1.51% | **Low** | This document, @tbl-recurring, *One-Time Effort*, and @tbl-budget (the remaining amount already has the 25% profit subtracted) |
+| Budget | $3,941 MXN in cash ÷ $359,559 MXN of operation reserve before the change | 1.10% | **Low** | This document, @tbl-recurring and @tbl-budget (the reserve already has IVA, profit, and team fees subtracted) |
 | Time | 0 sprints added ÷ 13 sprints; the MVP (week 14) and the final release (week 26) do not move | 0% | **No risk** | Baseline v1, *Change History* D-02 and *Agile Approach and Schedule* (sprint table) |
 | Expertise | The least common skill is networking and VPN security (Nginx proxy, WireGuard, DNS, SSL). No member lists it; only the Senior Developer (lead) has related experience through Docker and the pipeline. The booking view needs Angular, which all three developers have | Partial coverage only | **Very high** | Baseline v1, *Project Team and Roles* (skills column); this document, @tbl-swot (Weaknesses) |
 | Resource allocation | The Vultr instance, its DDoS protection, and the Porkbun domain are bought online and available the same day; Vultr has replaceable alternatives (@tbl-alternatives). The team, LAN servers, Docker, Nginx, and WireGuard are already owned or free | Available immediately | **Low** | This document, @tbl-recurring and @tbl-alternatives; Baseline v1, *Third-Party Software* and *Proposed Technologies* |
@@ -229,3 +235,50 @@ Table: Deployment alternatives evaluated {#tbl-alternatives}
 The annual cost counts hosting only. The $3,291 MXN of the selected alternative is the Vultr cost; with the domain ($650 MXN the first year) it becomes the $3,941 MXN of @tbl-recurring. The effort counts the public access only, not the booking view, which every alternative needs.
 
 The selected alternative fits in Sprints 3–4, leaves RNF-SEG-001 and RNF-SEG-002 unchanged, and keeps the layers and components of the architecture diagram. The hybrid write/read alternative reuses the same VPS and tunnel, so it remains the next step if the hall's internet link proves unreliable.
+
+# Configuration Items
+
+The change creates the items in @tbl-ci-new and modifies the items in @tbl-ci-changed. The location, version, and date of each item are in the Configuration Item Register (CI-DOC-11). CR-01 was approved before the register existed, so its items were written in the register when the register was created.
+
+Table: Configuration items created by CR-01 {#tbl-ci-new}
+
+| ID | Name | Location | Owner | Purpose |
+|---|---|---|---|---|
+| CI-DOC-02 | Baseline v1 | `BaseLine_Windsor_v1.pdf` | Project Manager | Holds D-01 to D-13; replaces baseline v0 |
+| CI-DOC-07 | Change analysis CR-01 (this document) | `change-analysis/` | Senior Developer | Analysis and F-01 of the change |
+| CI-IMG-03 | Deployment communication (Figure 3 of baseline v1) | `images/` | Senior Developer | VPS, VPN tunnel, and LAN (D-07) |
+| CI-IMG-04 | Module communication (Figure 4 of baseline v1) | `images/` | Senior Developer | Module messages of the booking flow (D-07) |
+| CI-IMG-06 | CR-01 deployment v0 | `images/` | Senior Developer | @fig-deployment-v0 |
+| CI-IMG-07 | CR-01 deployment v1 | `images/` | Senior Developer | @fig-deployment-v1 |
+| CI-IMG-08 | CR-01 booking flow | `images/` | Senior Developer | @fig-booking-flow |
+| CI-IMG-09 | CR-01 schedule | `images/` | Project Manager | @fig-schedule |
+| CI-CFG-01 | Nginx proxy configuration | Vultr VPS | Senior Developer | Public HTTPS entry at `saloneswindsor.mx` |
+| CI-CFG-02 | WireGuard tunnel configuration | Vultr VPS and the Monterrey LAN | Senior Developer | Outbound tunnel from the LAN to the VPS |
+
+Table: Configuration items modified by CR-01 {#tbl-ci-changed}
+
+| ID | Name | Version now | After the change | Owner | What changes |
+|---|---|---|---|---|---|
+| CI-DOC-01 | Baseline v0 | v1 | Superseded by CI-DOC-02 | Project Manager | D-01 to D-07, D-11, and D-13 |
+| CI-REQ-01 | Requirements list | v2 | Has to add RF-CLI-004 | Project Manager | Not done yet: the CI Register records the difference, and it is corrected before baseline v2 |
+| CI-CODE-01 | Windsor monolith | — | 1.0.0 (MVP) | Senior Developer | Booking view (RF-CLI-004) |
+
+Code and configuration items have no version yet: each one gets its first version when its first pull request is merged.
+
+# Change Request Form (F-01)
+
+Table: Change request form of CR-01 {#tbl-f01}
+
+| Section | Field | Value |
+|---|---|---|
+| Request | CR ID, title, date, requester | CR-01, "Online hall booking for Clients", 2026-10-01, client (venue owner) |
+| Request | Original request and reason | Clients book a hall on their own, over the internet and at any time, without visiting the venue. Baseline v0 had no booking view for the Client and no route from the internet. The request was agreed with the client in person and written down for the first time with D-01 |
+| Analysis | Affected CIs | New: @tbl-ci-new. Modified: @tbl-ci-changed |
+| Analysis | Risk per metric and overall | Effort Low, Budget Low, Time No risk, Expertise Very high, Resource allocation Low, Legal No risk; overall **Very high** |
+| Decision | Approved, rejected, or deferred | Recorded in Configuration Control CR-01 to CR-05 (CI-DOC-15) |
+| Implementation | Branch, PRs, D-nn | `cr-01/online-booking`; D-01 to D-07, D-11, and D-13; pull requests in Sprints 3–4 |
+| Verification | Date, verifier, result | Pending: Sprint Review at the end of Sprint 4 |
+| Release | New versions | Baseline v1 (2026-10-02); release 1.0.0 (MVP, week 14) |
+| Closure | Date and archive | Pending |
+
+The CCB decision and the current state of the change are recorded in Configuration Control CR-01 to CR-05 (CI-DOC-15).
