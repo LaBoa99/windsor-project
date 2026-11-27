@@ -23,7 +23,7 @@ The Configuration Manager (Project Manager) keeps this register. Every change to
 # How the Columns Are Filled
 
 - **ID:** `CI-<type>-nn`, with the types of the SCMP: DOC, REQ, IMG, CODE, DB, CFG.
-- **Version:** `v{n}`, where n is the number of commits that changed the file, so that anyone can check it with `git log --follow`. Items not committed yet are `v1` in state Draft. The location of every document is its PDF, so the version counts the commits of the PDF.
+- **Version:** `v{n}`, where n is the number of commits that changed the file, so that anyone can check it with `git log --follow`. Items not committed yet are `v1` in state Draft. The location of every document is its PDF, so the version counts the commits of the PDF. When a PDF was renamed, Git may not follow it across the rename, so its count adds the commits of its earlier name: CI-DOC-05 was `artifacts/risk measurement.pdf`, and CI-DOC-15 was `configuration-control/Windsor_CR-02-04_Configuration_Control.pdf`.
 - **Date:** date of the last commit that changed the file.
 - **State:** Draft, Under review, Baselined, or Superseded.
 
